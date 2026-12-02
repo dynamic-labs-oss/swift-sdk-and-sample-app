@@ -48,7 +48,16 @@ final public class EvmModule {
   final public func sendTransaction(transaction: DynamicSDKSwift.EthereumTransaction, wallet: DynamicSDKSwift.BaseWallet) async throws -> Swift.String
   final public func request(method: Swift.String, params: [Any], wallet: DynamicSDKSwift.BaseWallet? = nil, chainId: Swift.Int? = nil) async throws -> Swift.String
   final public func isGasSponsorshipEnabled() async throws -> Swift.Bool
+  final public func sendSponsoredTransaction(calls: [DynamicSDKSwift.EarnSponsoredCall], wallet: DynamicSDKSwift.BaseWallet, options: DynamicSDKSwift.EvmSponsoredTransactionOptions? = nil) async throws -> Swift.String
   final public func sendSponsoredTransaction(calls: [DynamicSDKSwift.EarnSponsoredCall], wallet: DynamicSDKSwift.BaseWallet) async throws -> Swift.String
+  final public func sendTransaction(transaction: DynamicSDKSwift.EvmGaslessTransaction, wallet: DynamicSDKSwift.BaseWallet, sponsorshipMode: DynamicSDKSwift.EvmSponsorshipMode = .auto) async throws -> Swift.String
+  final public func relaySponsoredTransaction(calls: [DynamicSDKSwift.EarnSponsoredCall], wallet: DynamicSDKSwift.BaseWallet, options: DynamicSDKSwift.EvmSponsoredTransactionOptions? = nil) async throws -> Swift.String
+  final public func signSponsoredTransaction(calls: [DynamicSDKSwift.EarnSponsoredCall], wallet: DynamicSDKSwift.BaseWallet, options: DynamicSDKSwift.EvmSponsoredTransactionOptions? = nil) async throws -> DynamicSDKSwift.EvmSignedSponsoredTransaction
+  final public func waitForSponsoredTransaction(requestId: Swift.String) async throws -> Swift.String
+  final public func getSponsoredTransactionStatus(requestId: Swift.String) async throws -> DynamicSDKSwift.EvmSponsoredTransactionStatusResult
+  final public func sign7702Authorization(wallet: DynamicSDKSwift.BaseWallet, chainId: Swift.Int? = nil) async throws -> DynamicSDKSwift.EvmGaslessAuthorization
+  final public func activate7702Delegation(wallet: DynamicSDKSwift.BaseWallet, authorization: DynamicSDKSwift.EvmGaslessAuthorization? = nil) async throws -> Swift.String
+  final public func is7702DelegationActive(wallet: DynamicSDKSwift.BaseWallet) async throws -> Swift.Bool
   final public func erc20Allowance(token: Swift.String, owner: Swift.String, spender: Swift.String, chainId: Swift.Int) async throws -> SwiftBigInt.BigUInt
   final public func writeContract(wallet: DynamicSDKSwift.BaseWallet, input: DynamicSDKSwift.WriteContractInput) async throws -> Swift.String
   @objc deinit
@@ -993,6 +1002,76 @@ public struct EthereumTransaction {
   public let nonce: Swift.Int?
   public init(from: Swift.String, to: Swift.String? = nil, value: SwiftBigInt.BigUInt? = nil, data: Swift.String? = nil, gas: SwiftBigInt.BigUInt? = nil, gasPrice: SwiftBigInt.BigUInt? = nil, maxFeePerGas: SwiftBigInt.BigUInt? = nil, maxPriorityFeePerGas: SwiftBigInt.BigUInt? = nil, nonce: Swift.Int? = nil)
   public func toJsonRpc() -> [Swift.String : Any]
+}
+public struct EvmGaslessAuthorization : Swift.Codable, Swift.Equatable {
+  public let address: Swift.String
+  public let chainId: Swift.Int
+  public let nonce: Swift.Int
+  public let r: Swift.String
+  public let s: Swift.String
+  public let yParity: Swift.Int
+  public init(address: Swift.String, chainId: Swift.Int, nonce: Swift.Int, r: Swift.String, s: Swift.String, yParity: Swift.Int)
+  public func toWire() -> [Swift.String : Any]
+  public static func == (a: DynamicSDKSwift.EvmGaslessAuthorization, b: DynamicSDKSwift.EvmGaslessAuthorization) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct EvmGaslessTransaction : Swift.Codable, Swift.Equatable {
+  public let to: Swift.String
+  public let data: Swift.String
+  public let value: Swift.String
+  public init(to: Swift.String, data: Swift.String, value: Swift.String)
+  public static func == (a: DynamicSDKSwift.EvmGaslessTransaction, b: DynamicSDKSwift.EvmGaslessTransaction) -> Swift.Bool
+  public func encode(to encoder: any Swift.Encoder) throws
+  public init(from decoder: any Swift.Decoder) throws
+}
+public struct EvmSignedSponsoredTransaction : Swift.Equatable {
+  public let authorization: DynamicSDKSwift.EvmGaslessAuthorization?
+  public let calls: [DynamicSDKSwift.EarnSponsoredCall]
+  public let chainId: Swift.Int
+  public let deadline: Swift.String
+  public let nonce: Swift.String
+  public let relayer: Swift.String
+  public let signature: Swift.String
+  public let walletAddress: Swift.String
+  public init(authorization: DynamicSDKSwift.EvmGaslessAuthorization?, calls: [DynamicSDKSwift.EarnSponsoredCall], chainId: Swift.Int, deadline: Swift.String, nonce: Swift.String, relayer: Swift.String, signature: Swift.String, walletAddress: Swift.String)
+  public static func == (a: DynamicSDKSwift.EvmSignedSponsoredTransaction, b: DynamicSDKSwift.EvmSignedSponsoredTransaction) -> Swift.Bool
+}
+public struct EvmSponsoredTransactionOptions : Swift.Equatable {
+  public let authorization: DynamicSDKSwift.EvmGaslessAuthorization?
+  public let autoDelegate: Swift.Bool?
+  public let nonce: Swift.String?
+  public let validForSeconds: Swift.Int?
+  public init(authorization: DynamicSDKSwift.EvmGaslessAuthorization? = nil, autoDelegate: Swift.Bool? = nil, nonce: Swift.String? = nil, validForSeconds: Swift.Int? = nil)
+  public static func == (a: DynamicSDKSwift.EvmSponsoredTransactionOptions, b: DynamicSDKSwift.EvmSponsoredTransactionOptions) -> Swift.Bool
+}
+public enum EvmSponsoredTransactionStatus : Swift.String, Swift.Equatable {
+  case failure
+  case pending
+  case submitted
+  case success
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
+}
+public struct EvmSponsoredTransactionStatusResult : Swift.Equatable {
+  public let status: DynamicSDKSwift.EvmSponsoredTransactionStatus
+  public let transactionHash: Swift.String?
+  public let errorMessage: Swift.String?
+  public init(status: DynamicSDKSwift.EvmSponsoredTransactionStatus, transactionHash: Swift.String?, errorMessage: Swift.String?)
+  public static func == (a: DynamicSDKSwift.EvmSponsoredTransactionStatusResult, b: DynamicSDKSwift.EvmSponsoredTransactionStatusResult) -> Swift.Bool
+}
+public enum EvmSponsorshipMode : Swift.String {
+  case auto
+  case off
+  case required
+  public init?(rawValue: Swift.String)
+  public typealias RawValue = Swift.String
+  public var rawValue: Swift.String {
+    get
+  }
 }
 public struct EvmTransactionReceipt : Swift.Equatable {
   public let transactionHash: Swift.String
@@ -2572,7 +2651,7 @@ public enum SocialProvider {
     get
   }
 }
-final public class AuthModule {
+@_hasMissingDesignatedInitializers final public class AuthModule {
   public static let messageType: Swift.String
   public static let userPrefix: Swift.String
   public static let tokenPrefix: Swift.String
@@ -2582,7 +2661,7 @@ final public class AuthModule {
   final public let externalAuth: DynamicSDKSwift.ExternalAuthModule
   final public let social: DynamicSDKSwift.SocialAuthModule
   final public let passkey: DynamicSDKSwift.PasskeyAuthModule
-  public init(_ transport: DynamicSDKSwift.MessageTransport)
+  convenience public init(_ transport: DynamicSDKSwift.MessageTransport)
   final public var token: Swift.String? {
     get
   }
@@ -2602,6 +2681,10 @@ final public class AuthModule {
     get
   }
   final public func logout() async throws
+  @discardableResult
+  final public func refreshUser() async throws -> DynamicSDKSwift.UserProfile?
+  @discardableResult
+  final public func refreshAuth() async throws -> DynamicSDKSwift.UserProfile?
   final public func getProjectSettings() async throws -> DynamicSDKSwift.ProjectSettings?
   @objc deinit
 }
@@ -2965,10 +3048,17 @@ public struct WaasPasswordOverride {
   public let existingPassword: Swift.String
   public init(walletId: Swift.String, existingPassword: Swift.String)
 }
+public struct FireblocksMigrationAccount {
+  public let accountIndex: Swift.Int
+  public let expectedAddresses: [Swift.String : Swift.String]
+  public init(accountIndex: Swift.Int, expectedAddresses: [Swift.String : Swift.String])
+}
 final public class WaasModule {
   final public let delegation: DynamicSDKSwift.DelegationModule
   public init(_ transport: DynamicSDKSwift.MessageTransport)
   final public func importPrivateKey(chain: DynamicSDKSwift.WaasChain, privateKey: Swift.String, thresholdSignatureScheme: DynamicSDKSwift.ThresholdSignatureScheme? = nil, publicAddressCheck: Swift.String? = nil, addressType: Swift.String? = nil, password: Swift.String? = nil, legacyWalletId: Swift.String? = nil, isRawScalarImport: Swift.Bool? = nil) async throws
+  @discardableResult
+  final public func migrateFromFireblocks(deviceId: Swift.String, jwt: Swift.String, walletPassword: Swift.String, ncwStorage: [Swift.String : Swift.String], expectedAddresses: [Swift.String : Swift.String], chain: DynamicSDKSwift.WaasChain? = nil, coinTypes: [Swift.String : Swift.Int]? = nil, accounts: [DynamicSDKSwift.FireblocksMigrationAccount]? = nil, password: Swift.String? = nil) async throws -> [Swift.String : Any]
   final public func unlockWallet(wallet: DynamicSDKSwift.BaseWallet, password: Swift.String? = nil) async throws
   final public func lockWallets() async throws
   final public func lockWallet(walletId: Swift.String) async throws
@@ -3216,6 +3306,11 @@ extension DynamicSDKSwift.EarnExecutionStep : Swift.RawRepresentable {}
 extension DynamicSDKSwift.EmbeddedWalletChain : Swift.Equatable {}
 extension DynamicSDKSwift.EmbeddedWalletChain : Swift.Hashable {}
 extension DynamicSDKSwift.EmbeddedWalletChain : Swift.RawRepresentable {}
+extension DynamicSDKSwift.EvmSponsoredTransactionStatus : Swift.Hashable {}
+extension DynamicSDKSwift.EvmSponsoredTransactionStatus : Swift.RawRepresentable {}
+extension DynamicSDKSwift.EvmSponsorshipMode : Swift.Equatable {}
+extension DynamicSDKSwift.EvmSponsorshipMode : Swift.Hashable {}
+extension DynamicSDKSwift.EvmSponsorshipMode : Swift.RawRepresentable {}
 extension DynamicSDKSwift.LocaleLanguage : Swift.Equatable {}
 extension DynamicSDKSwift.LocaleLanguage : Swift.Hashable {}
 extension DynamicSDKSwift.LocaleLanguage : Swift.RawRepresentable {}
