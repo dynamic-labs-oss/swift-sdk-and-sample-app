@@ -3,6 +3,30 @@
 All notable changes to the `DynamicSDKSwift` package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.0]
+
+### Added
+- **`AuthModule.refreshUser()` and `refreshAuth()`.** Pick up server-side changes — such as wallets newly shared through a business account — without an MFA step-up. `refreshAuth` rotates the session token; `refreshUser` only refetches the profile. Both are bounded by a 30 s timeout (older WebView builds do not handle `refreshAuth`) and throw `DynamicSDKError.timeout`.
+- **`WaasModule.migrateFromFireblocks()`.** Migrate a Fireblocks NCW (non-custodial wallet) into a new Dynamic WaaS embedded wallet — an account-level operation requiring no pre-existing Dynamic wallet. Takes the Fireblocks device ID, NCW JWT, wallet password and exported NCW storage, plus per-chain `expectedAddresses` (shorthand for account index 0) and optional additional `FireblocksMigrationAccount`s; the migration is rejected when an imported address does not match.
+- **Full gasless API in `EvmModule`.** `sendSponsoredTransaction`, `relaySponsoredTransaction`, `signSponsoredTransaction`, `waitForSponsoredTransaction`, `getSponsoredTransactionStatus`, `sign7702Authorization`, `activate7702Delegation` and `is7702DelegationActive`, with new models `EvmGaslessAuthorization`, `EvmGaslessTransaction`, `EvmSignedSponsoredTransaction`, `EvmSponsoredTransactionOptions`, `EvmSponsoredTransactionStatus` and `EvmSponsorshipMode`.
+
+### Changed
+- Bumped bundled WebView to `5.23.0`.
+
+## [1.11.1]
+
+### Changed
+- Bumped bundled WebView to `5.22.0`.
+
+## [1.11.0]
+
+### Added
+- **Reveal a named wallet's private key.** `revealEmbeddedWalletPrivateKey` accepts an optional `walletId`, so non-primary wallets (including business-account wallets) can be revealed; omitted, the primary wallet is revealed as before.
+- **`TronModule.sendBalance(approvalQuorum:)`.** Optional signing-quorum approval (from `signSigningQuorumIntent`/`prepareSigningQuorumApproval`) forwarded to the bridge.
+
+### Changed
+- Bumped bundled WebView to `5.20.0`.
+
 ## [1.10.0]
 
 ### Added
