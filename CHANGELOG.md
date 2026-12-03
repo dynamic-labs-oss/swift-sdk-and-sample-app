@@ -5,9 +5,6 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [1.12.1]
 
-### Fixed
-- drop GNU-only tac from changelog trimming (#118)
-
 ### Changed
 - bump webview bundle version to 5.23.1 (#117)
 
