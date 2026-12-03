@@ -3,6 +3,11 @@
 All notable changes to the `DynamicSDKSwift` package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.12.1]
+
+### Changed
+- bump webview bundle version to 5.23.1 (#117)
+
 ## [1.12.0]
 
 ### Added

@@ -125036,14 +125036,14 @@
       "kind": "StringLiteral",
       "offset": 272,
       "length": 8,
-      "value": "\"1.12.0\""
+      "value": "\"1.12.1\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Constants\/WebViewVersion.swift",
       "kind": "StringLiteral",
       "offset": 90,
       "length": 8,
-      "value": "\"5.23.0\""
+      "value": "\"5.23.1\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/ClientProps.swift",
