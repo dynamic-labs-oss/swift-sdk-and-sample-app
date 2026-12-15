@@ -3,6 +3,15 @@
 All notable changes to the `DynamicSDKSwift` package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.13.0]
+
+### Added
+- `TokenScope.businessAccountProposalApprove` and `.businessAccountProposalVeto`, so approve and veto step-up can be requested with `promptStepUpAuth` / `verifyTotpMfa`.
+
+### Changed
+- WebView bundle 5.23.2 -> 5.24.0: `resumeSigningProposal` accepts `signTransaction` proposals.
+- WebView bundle 5.24.0 -> 5.25.0: `approveProposal` no longer throws `TypeError: undefined is not an object (evaluating 't.intent')` before any network call, and `resumeSigningProposal` finds the wallet provider of every waas chain instead of failing with `NoWalletProviderFoundError`.
+
 ## [1.12.1]
 
 ### Changed

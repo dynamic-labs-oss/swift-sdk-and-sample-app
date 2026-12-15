@@ -2,8 +2,24 @@ import Foundation
 import Combine
 import DynamicSDKSwift
 
+struct ExternalWalletOption: Identifiable {
+  let title: String
+  let connectorKey: String
+  let chain: ChainEnum
+
+  var id: String { connectorKey }
+}
+
 @MainActor
 final class LoginScreenViewModel: ObservableObject {
+  let externalWalletOptions = [
+    ExternalWalletOption(title: "Phantom", connectorKey: "phantom", chain: .sol),
+    ExternalWalletOption(title: "MetaMask", connectorKey: "metamask", chain: .evm),
+    ExternalWalletOption(title: "Coinbase", connectorKey: "coinbase", chain: .evm),
+    ExternalWalletOption(title: "Trust Wallet", connectorKey: "trust", chain: .evm),
+    ExternalWalletOption(title: "WalletConnect", connectorKey: "walletconnect", chain: .evm),
+  ]
+
   @Published var email: String = ""
   @Published var phone: String = ""
   @Published var externalJwt: String = ""
@@ -12,6 +28,7 @@ final class LoginScreenViewModel: ObservableObject {
   @Published var isSendingEmailOTP: Bool = false
   @Published var isSendingSmsOTP: Bool = false
   @Published var isSigningInWithExternalJwt: Bool = false
+  @Published var connectingWalletKey: String?
 
   @Published var isEmailOtpSheetPresented: Bool = false
   @Published var isSmsOtpSheetPresented: Bool = false
@@ -155,6 +172,22 @@ final class LoginScreenViewModel: ObservableObject {
         _ = try await sdk.auth.passkey.signIn()
       } catch {
         errorMessage = "Passkey sign-in failed: \(error)"
+      }
+    }
+  }
+
+  func connectExternalWallet(_ option: ExternalWalletOption) {
+    errorMessage = nil
+    connectingWalletKey = option.connectorKey
+    Task { @MainActor in
+      defer { connectingWalletKey = nil }
+      do {
+        _ = try await sdk.wallets.connectWallet(
+          connectorKey: option.connectorKey,
+          chain: option.chain
+        )
+      } catch {
+        errorMessage = "\(option.title) connection failed: \(error)"
       }
     }
   }

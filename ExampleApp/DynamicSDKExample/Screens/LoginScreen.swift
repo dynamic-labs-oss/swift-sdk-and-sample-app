@@ -130,6 +130,22 @@ struct LoginScreenView: View {
           }
           .padding(.horizontal, 20)
 
+          VStack(alignment: .leading, spacing: 12) {
+            Text("External wallets")
+              .font(.subheadline)
+              .fontWeight(.medium)
+
+            ForEach(vm.externalWalletOptions) { option in
+              PrimaryButton(
+                title: "Connect \(option.title)",
+                action: { vm.connectExternalWallet(option) },
+                isLoading: vm.connectingWalletKey == option.connectorKey,
+                isDisabled: vm.connectingWalletKey != nil
+              )
+            }
+          }
+          .padding(.horizontal, 20)
+
           // External JWT
           VStack(alignment: .leading, spacing: 8) {
             Text("Sign in with external JWT")
