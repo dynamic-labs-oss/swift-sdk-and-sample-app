@@ -434,6 +434,7 @@ final public class VisibilityModule {
     get
   }
   @_Concurrency.MainActor public static func initialize(props: DynamicSDKSwift.ClientProps) -> DynamicSDKSwift.DynamicSDK
+  final public func handleDeepLink(_ url: Foundation.URL)
   public static func getInstance() throws -> DynamicSDKSwift.DynamicSDK
   @available(*, deprecated, message: "Use getInstance() which throws instead of crashing")
   public static func instance() -> DynamicSDKSwift.DynamicSDK
@@ -2421,6 +2422,8 @@ public enum TokenScope : Swift.String, Swift.Codable, Swift.Equatable, Swift.Cas
   case businessAccountTransferOwnership
   case businessAccountLinkWallet
   case businessAccountWalletRemove
+  case businessAccountProposalApprove
+  case businessAccountProposalVeto
   public init?(rawValue: Swift.String)
   public typealias AllCases = [DynamicSDKSwift.TokenScope]
   public typealias RawValue = Swift.String
@@ -3131,6 +3134,7 @@ final public class WalletsModule {
   }
   final public func getDelegationStatusForWallet(_ walletId: Swift.String) -> DynamicSDKSwift.WalletDelegatedStatus?
   final public func isWalletEligibleForDelegation(_ wallet: DynamicSDKSwift.BaseWallet) -> Swift.Bool
+  final public func connectWallet(connectorKey: Swift.String, chain: DynamicSDKSwift.ChainEnum? = nil) async throws -> DynamicSDKSwift.BaseWallet
   final public func signMessage(wallet: DynamicSDKSwift.BaseWallet, message: Swift.String, approvalQuorum: [Swift.String : Any]? = nil) async throws -> Swift.String
   final public func signRawMessage(walletId: Swift.String, accountAddress: Swift.String, message: Swift.String, password: Swift.String? = nil, approvalQuorum: [Swift.String : Any]? = nil) async throws -> Swift.String
   final public func getBalance(wallet: DynamicSDKSwift.BaseWallet) async throws -> Swift.String
