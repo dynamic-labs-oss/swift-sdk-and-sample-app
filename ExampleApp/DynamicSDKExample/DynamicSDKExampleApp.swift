@@ -49,6 +49,9 @@ struct DynamicSDKExampleApp: App {
       WcGlobalListener {
         AppRootView()
       }
+      .onOpenURL { url in
+        DynamicSDK.shared?.handleDeepLink(url)
+      }
     }
   }
 }
