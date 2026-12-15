@@ -15114,6 +15114,34 @@
           },
           {
             "kind": "Function",
+            "name": "handleDeepLink",
+            "printedName": "handleDeepLink(_:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "Void",
+                "printedName": "()"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "URL",
+                "printedName": "Foundation.URL",
+                "usr": "s:10Foundation3URLV"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15DynamicSDKSwift0A3SDKC14handleDeepLinkyy10Foundation3URLVF",
+            "mangledName": "$s15DynamicSDKSwift0A3SDKC14handleDeepLinkyy10Foundation3URLVF",
+            "moduleName": "DynamicSDKSwift",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "getInstance",
             "printedName": "getInstance()",
             "children": [
@@ -15190,6 +15218,20 @@
             "mangledName": "$ss9EscapableP"
           }
         ]
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "DynamicSDKSwift"
+      },
+      {
+        "kind": "Import",
+        "name": "AnyCodableSwift",
+        "printedName": "AnyCodableSwift",
+        "declKind": "Import",
+        "moduleName": "DynamicSDKSwift"
       },
       {
         "kind": "Import",
@@ -94100,6 +94142,80 @@
             "moduleName": "DynamicSDKSwift"
           },
           {
+            "kind": "Var",
+            "name": "businessAccountProposalApprove",
+            "printedName": "businessAccountProposalApprove",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(DynamicSDKSwift.TokenScope.Type) -> DynamicSDKSwift.TokenScope",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TokenScope",
+                    "printedName": "DynamicSDKSwift.TokenScope",
+                    "usr": "s:15DynamicSDKSwift10TokenScopeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "DynamicSDKSwift.TokenScope.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TokenScope",
+                        "printedName": "DynamicSDKSwift.TokenScope",
+                        "usr": "s:15DynamicSDKSwift10TokenScopeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:15DynamicSDKSwift10TokenScopeO30businessAccountProposalApproveyA2CmF",
+            "mangledName": "$s15DynamicSDKSwift10TokenScopeO30businessAccountProposalApproveyA2CmF",
+            "moduleName": "DynamicSDKSwift"
+          },
+          {
+            "kind": "Var",
+            "name": "businessAccountProposalVeto",
+            "printedName": "businessAccountProposalVeto",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(DynamicSDKSwift.TokenScope.Type) -> DynamicSDKSwift.TokenScope",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "TokenScope",
+                    "printedName": "DynamicSDKSwift.TokenScope",
+                    "usr": "s:15DynamicSDKSwift10TokenScopeO"
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "DynamicSDKSwift.TokenScope.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "TokenScope",
+                        "printedName": "DynamicSDKSwift.TokenScope",
+                        "usr": "s:15DynamicSDKSwift10TokenScopeO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:15DynamicSDKSwift10TokenScopeO27businessAccountProposalVetoyA2CmF",
+            "mangledName": "$s15DynamicSDKSwift10TokenScopeO27businessAccountProposalVetoyA2CmF",
+            "moduleName": "DynamicSDKSwift"
+          },
+          {
             "kind": "Constructor",
             "name": "init",
             "printedName": "init(rawValue:)",
@@ -118691,6 +118807,51 @@
           },
           {
             "kind": "Function",
+            "name": "connectWallet",
+            "printedName": "connectWallet(connectorKey:chain:)",
+            "children": [
+              {
+                "kind": "TypeNominal",
+                "name": "BaseWallet",
+                "printedName": "DynamicSDKSwift.BaseWallet",
+                "usr": "s:15DynamicSDKSwift10BaseWalletV"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "String",
+                "printedName": "Swift.String",
+                "usr": "s:SS"
+              },
+              {
+                "kind": "TypeNominal",
+                "name": "Optional",
+                "printedName": "DynamicSDKSwift.ChainEnum?",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "ChainEnum",
+                    "printedName": "DynamicSDKSwift.ChainEnum",
+                    "usr": "s:15DynamicSDKSwift9ChainEnumO"
+                  }
+                ],
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Func",
+            "usr": "s:15DynamicSDKSwift13WalletsModuleC13connectWallet12connectorKey5chainAA04BaseF0VSS_AA9ChainEnumOSgtYaKF",
+            "mangledName": "$s15DynamicSDKSwift13WalletsModuleC13connectWallet12connectorKey5chainAA04BaseF0VSS_AA9ChainEnumOSgtYaKF",
+            "moduleName": "DynamicSDKSwift",
+            "declAttributes": [
+              "Final",
+              "AccessControl",
+              "RawDocComment"
+            ],
+            "throwing": true,
+            "funcSelfKind": "NonMutating"
+          },
+          {
+            "kind": "Function",
             "name": "signMessage",
             "printedName": "signMessage(wallet:message:approvalQuorum:)",
             "children": [
@@ -125036,14 +125197,14 @@
       "kind": "StringLiteral",
       "offset": 272,
       "length": 8,
-      "value": "\"1.12.1\""
+      "value": "\"1.13.0\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Constants\/WebViewVersion.swift",
       "kind": "StringLiteral",
       "offset": 90,
       "length": 8,
-      "value": "\"5.23.1\""
+      "value": "\"5.25.0\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/ClientProps.swift",
@@ -127025,6 +127186,20 @@
       "offset": 1631,
       "length": 32,
       "value": "\"business_account:wallet:remove\""
+    },
+    {
+      "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Models\/TokenScope.swift",
+      "kind": "StringLiteral",
+      "offset": 1705,
+      "length": 35,
+      "value": "\"business_account:proposal:approve\""
+    },
+    {
+      "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Models\/TokenScope.swift",
+      "kind": "StringLiteral",
+      "offset": 1781,
+      "length": 32,
+      "value": "\"business_account:proposal:veto\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Models\/WaasChain.swift",
