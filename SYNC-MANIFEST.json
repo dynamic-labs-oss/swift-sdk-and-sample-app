@@ -1,15 +1,15 @@
 {
   "sourceRepo": "sdk-swift-with-webview",
-  "sourceCommit": "cdbae5c02ca6b50fe0e45767ee293b2b8ad267a4",
+  "sourceCommit": "5f890b97d4bc6e7460e659fe5a3eace74ffd9743",
   "sourceBranch": "main",
-  "version": "1.12.1",
+  "version": "1.13.0",
   "sourceDirty": false,
-  "generatedAtUtc": "2026-12-03T14:16:10Z",
+  "generatedAtUtc": "2026-12-15T01:15:34Z",
   "xcframeworkSha256": {
-    "AnyCodableSwift.xcframework": "167888b9210cd0906b4f7638427a999c3376fb9364c029f35ad33899b620b77d",
-    "DynamicSDKSwift.xcframework": "0ac18553e220a32e92d404bb1425ff8eca4eb515a11ba3982d056e64d5354e2f",
-    "SolanaWeb3.xcframework": "b9a3b744b8c5f9cf90d81afe2700148f8e100ef1005cd456fe65abe68db7f9e0",
-    "SwiftBigInt.xcframework": "7d4403624cf0e2592a8822f6baa514f7beb4f4299ddcadb0c2913d31f2219f9b"
+    "AnyCodableSwift.xcframework": "71d720c4d3313b8f11295bf615c3e0345734c3e36ab19bd797751631661a0576",
+    "DynamicSDKSwift.xcframework": "f1c3ec808f4f5609a504309583e0b6bea0d6170ea368ca011ad1d7ec0dfaca0b",
+    "SolanaWeb3.xcframework": "c84bbd8b954ad6f495e770e77db58074e84c5525823027f0eb98c12049867ffb",
+    "SwiftBigInt.xcframework": "1771756836d5d06e7bc0a8d320d45c601548a3137ca846c3ac962e4d4989ed50"
   },
   "smokeBuildPassed": true
 }
