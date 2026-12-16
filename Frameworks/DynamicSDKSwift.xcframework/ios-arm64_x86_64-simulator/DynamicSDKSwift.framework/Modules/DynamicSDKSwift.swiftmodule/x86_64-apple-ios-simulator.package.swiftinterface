@@ -230,6 +230,7 @@ public enum DynamicSDKError : Swift.Error, Foundation.LocalizedError, Swift.Cust
   case missingParameter(Swift.String)
   case notInitialized
   case custom(Swift.String)
+  case externalWalletSigningFailed(Swift.String)
   case signingConsentRequired(DynamicSDKSwift.SigningConsentRequiredContext)
   case timeout(Swift.String)
   public var errorDescription: Swift.String? {
