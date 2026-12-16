@@ -643,10 +643,10 @@ public struct BusinessAccountProposal {
   public let createdAt: Swift.String
   public let id: Swift.String
   public let initiatorUserId: Swift.String
-  public let intent: [Swift.String : Any]
+  public let intent: [Swift.String : Any]?
   public let status: DynamicSDKSwift.BusinessAccountProposalStatus
   public let subjects: [DynamicSDKSwift.BusinessAccountProposalSubject]?
-  public init(actionType: Swift.String, approvalRequirements: [DynamicSDKSwift.BusinessAccountApprovalRequirement]? = nil, approvals: [DynamicSDKSwift.BusinessAccountProposalApprovalRecord], autoExecute: Swift.Bool? = nil, businessAccountId: Swift.String, completeBy: Swift.String, consumedAt: Swift.String? = nil, createdAt: Swift.String, id: Swift.String, initiatorUserId: Swift.String, intent: [Swift.String : Any], status: DynamicSDKSwift.BusinessAccountProposalStatus, subjects: [DynamicSDKSwift.BusinessAccountProposalSubject]? = nil)
+  public init(actionType: Swift.String, approvalRequirements: [DynamicSDKSwift.BusinessAccountApprovalRequirement]? = nil, approvals: [DynamicSDKSwift.BusinessAccountProposalApprovalRecord], autoExecute: Swift.Bool? = nil, businessAccountId: Swift.String, completeBy: Swift.String, consumedAt: Swift.String? = nil, createdAt: Swift.String, id: Swift.String, initiatorUserId: Swift.String, intent: [Swift.String : Any]? = nil, status: DynamicSDKSwift.BusinessAccountProposalStatus, subjects: [DynamicSDKSwift.BusinessAccountProposalSubject]? = nil)
   public static func fromDict(_ dict: [Swift.String : Any]) -> DynamicSDKSwift.BusinessAccountProposal?
   public func toDict() -> [Swift.String : Any]
 }
