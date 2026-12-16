@@ -8911,6 +8911,56 @@
           },
           {
             "kind": "Var",
+            "name": "externalWalletSigningFailed",
+            "printedName": "externalWalletSigningFailed",
+            "children": [
+              {
+                "kind": "TypeFunc",
+                "name": "Function",
+                "printedName": "(DynamicSDKSwift.DynamicSDKError.Type) -> (Swift.String) -> DynamicSDKSwift.DynamicSDKError",
+                "children": [
+                  {
+                    "kind": "TypeFunc",
+                    "name": "Function",
+                    "printedName": "(Swift.String) -> DynamicSDKSwift.DynamicSDKError",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DynamicSDKError",
+                        "printedName": "DynamicSDKSwift.DynamicSDKError",
+                        "usr": "s:15DynamicSDKSwift0A8SDKErrorO"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      }
+                    ]
+                  },
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Metatype",
+                    "printedName": "DynamicSDKSwift.DynamicSDKError.Type",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "DynamicSDKError",
+                        "printedName": "DynamicSDKSwift.DynamicSDKError",
+                        "usr": "s:15DynamicSDKSwift0A8SDKErrorO"
+                      }
+                    ]
+                  }
+                ]
+              }
+            ],
+            "declKind": "EnumElement",
+            "usr": "s:15DynamicSDKSwift0A8SDKErrorO27externalWalletSigningFailedyACSScACmF",
+            "mangledName": "$s15DynamicSDKSwift0A8SDKErrorO27externalWalletSigningFailedyACSScACmF",
+            "moduleName": "DynamicSDKSwift"
+          },
+          {
+            "kind": "Var",
             "name": "signingConsentRequired",
             "printedName": "signingConsentRequired",
             "children": [
@@ -120852,6 +120902,27 @@
       },
       {
         "kind": "Import",
+        "name": "CryptoKit",
+        "printedName": "CryptoKit",
+        "declKind": "Import",
+        "moduleName": "DynamicSDKSwift"
+      },
+      {
+        "kind": "Import",
+        "name": "UIKit",
+        "printedName": "UIKit",
+        "declKind": "Import",
+        "moduleName": "DynamicSDKSwift"
+      },
+      {
+        "kind": "Import",
+        "name": "Foundation",
+        "printedName": "Foundation",
+        "declKind": "Import",
+        "moduleName": "DynamicSDKSwift"
+      },
+      {
+        "kind": "Import",
         "name": "WebKit",
         "printedName": "WebKit",
         "declKind": "Import",
@@ -125222,14 +125293,14 @@
       "kind": "StringLiteral",
       "offset": 272,
       "length": 8,
-      "value": "\"1.13.1\""
+      "value": "\"1.14.0\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Constants\/WebViewVersion.swift",
       "kind": "StringLiteral",
       "offset": 90,
       "length": 8,
-      "value": "\"5.25.0\""
+      "value": "\"5.26.0\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/ClientProps.swift",
@@ -125451,21 +125522,21 @@
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/RequestChannel.swift",
       "kind": "Array",
-      "offset": 6347,
+      "offset": 6838,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/RequestChannel.swift",
       "kind": "StringLiteral",
-      "offset": 6974,
+      "offset": 7465,
       "length": 37,
       "value": "\"Invalid response for \""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Core\/RequestChannel.swift",
       "kind": "StringLiteral",
-      "offset": 7010,
+      "offset": 7501,
       "length": 2,
       "value": "\"\""
     },
@@ -125536,27 +125607,20 @@
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Handlers\/SetupUrlHandler.swift",
       "kind": "Array",
       "offset": 157,
-      "length": 156,
-      "value": "[\"https\", \"http\", \"mailto\", \"tel\", \"metamask\", \"phantom\", \"trust\", \"okex\", \"rainbow\", \"backpack\", \"bitkeep\", \"solflare\", \"exodus\", \"zerion\"]"
+      "length": 154,
+      "value": "[\"file\", \"javascript\", \"data\", \"blob\", \"about\", \"intent\", \"content\", \"android.resource\", \"android-app\", \"itms-services\", \"prefs\", \"app-prefs\"]"
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Handlers\/SetupUrlHandler.swift",
       "kind": "Array",
-      "offset": 365,
-      "length": 94,
-      "value": "[\"file\", \"javascript\", \"data\", \"blob\", \"about\", \"itms-services\", \"prefs\", \"app-prefs\"]"
-    },
-    {
-      "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Handlers\/SetupUrlHandler.swift",
-      "kind": "Array",
-      "offset": 539,
+      "offset": 391,
       "length": 2,
       "value": "[]"
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Handlers\/SetupUrlHandler.swift",
       "kind": "Array",
-      "offset": 1448,
+      "offset": 975,
       "length": 2,
       "value": "[]"
     },
@@ -127598,6 +127662,20 @@
       "value": "\"[GestureFix] installed UIGestureGraph nil-edge workaround (iOS <26)\""
     },
     {
+      "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/WebView\/DeviceFingerprint.swift",
+      "kind": "StringLiteral",
+      "offset": 133,
+      "length": 28,
+      "value": "\"dynamic_device_fingerprint\""
+    },
+    {
+      "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/WebView\/DeviceFingerprint.swift",
+      "kind": "StringLiteral",
+      "offset": 189,
+      "length": 6,
+      "value": "\"ios_\""
+    },
+    {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/WebView\/DynamicWebViewController.swift",
       "kind": "StringLiteral",
       "offset": 151,
@@ -127614,14 +127692,14 @@
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/WebView\/DynamicWebViewController.swift",
       "kind": "Array",
-      "offset": 5856,
+      "offset": 6404,
       "length": 33,
       "value": "[\"localhost\", \"127.0.0.1\", \"::1\"]"
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/WebView\/DynamicWebViewController.swift",
       "kind": "BooleanLiteral",
-      "offset": 6306,
+      "offset": 6854,
       "length": 5,
       "value": "false"
     },
