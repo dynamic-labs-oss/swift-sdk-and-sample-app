@@ -24024,39 +24024,8 @@
             "children": [
               {
                 "kind": "TypeNominal",
-                "name": "Dictionary",
-                "printedName": "[Swift.String : Any]",
-                "children": [
-                  {
-                    "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProtocolComposition",
-                    "printedName": "Any"
-                  }
-                ],
-                "usr": "s:SD"
-              }
-            ],
-            "declKind": "Var",
-            "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGvp",
-            "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGvp",
-            "moduleName": "DynamicSDKSwift",
-            "declAttributes": [
-              "HasStorage",
-              "AccessControl"
-            ],
-            "isLet": true,
-            "hasStorage": true,
-            "accessors": [
-              {
-                "kind": "Accessor",
-                "name": "Get",
-                "printedName": "Get()",
+                "name": "Optional",
+                "printedName": "[Swift.String : Any]?",
                 "children": [
                   {
                     "kind": "TypeNominal",
@@ -24078,9 +24047,56 @@
                     "usr": "s:SD"
                   }
                 ],
+                "usr": "s:Sq"
+              }
+            ],
+            "declKind": "Var",
+            "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGSgvp",
+            "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGSgvp",
+            "moduleName": "DynamicSDKSwift",
+            "declAttributes": [
+              "HasStorage",
+              "AccessControl"
+            ],
+            "isLet": true,
+            "hasStorage": true,
+            "accessors": [
+              {
+                "kind": "Accessor",
+                "name": "Get",
+                "printedName": "Get()",
+                "children": [
+                  {
+                    "kind": "TypeNominal",
+                    "name": "Optional",
+                    "printedName": "[Swift.String : Any]?",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "Dictionary",
+                        "printedName": "[Swift.String : Any]",
+                        "children": [
+                          {
+                            "kind": "TypeNominal",
+                            "name": "String",
+                            "printedName": "Swift.String",
+                            "usr": "s:SS"
+                          },
+                          {
+                            "kind": "TypeNominal",
+                            "name": "ProtocolComposition",
+                            "printedName": "Any"
+                          }
+                        ],
+                        "usr": "s:SD"
+                      }
+                    ],
+                    "usr": "s:Sq"
+                  }
+                ],
                 "declKind": "Accessor",
-                "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGvg",
-                "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGvg",
+                "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGSgvg",
+                "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV6intentSDySSypGSgvg",
                 "moduleName": "DynamicSDKSwift",
                 "implicit": true,
                 "accessorKind": "get"
@@ -24323,22 +24339,31 @@
               },
               {
                 "kind": "TypeNominal",
-                "name": "Dictionary",
-                "printedName": "[Swift.String : Any]",
+                "name": "Optional",
+                "printedName": "[Swift.String : Any]?",
                 "children": [
                   {
                     "kind": "TypeNominal",
-                    "name": "String",
-                    "printedName": "Swift.String",
-                    "usr": "s:SS"
-                  },
-                  {
-                    "kind": "TypeNominal",
-                    "name": "ProtocolComposition",
-                    "printedName": "Any"
+                    "name": "Dictionary",
+                    "printedName": "[Swift.String : Any]",
+                    "children": [
+                      {
+                        "kind": "TypeNominal",
+                        "name": "String",
+                        "printedName": "Swift.String",
+                        "usr": "s:SS"
+                      },
+                      {
+                        "kind": "TypeNominal",
+                        "name": "ProtocolComposition",
+                        "printedName": "Any"
+                      }
+                    ],
+                    "usr": "s:SD"
                   }
                 ],
-                "usr": "s:SD"
+                "hasDefaultArg": true,
+                "usr": "s:Sq"
               },
               {
                 "kind": "TypeNominal",
@@ -24371,8 +24396,8 @@
               }
             ],
             "declKind": "Constructor",
-            "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV10actionType20approvalRequirements9approvals11autoExecute08businessD2Id10completeBy10consumedAt07createdR02id013initiatorUserN06intent6status8subjectsACSS_SayAA0cD19ApprovalRequirementVGSgSayAA0cdeZ6RecordVGSbSgS3SSgS3SSDySSypGAA0cdE6StatusOSayAA0cdE7SubjectVGSgtcfc",
-            "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV10actionType20approvalRequirements9approvals11autoExecute08businessD2Id10completeBy10consumedAt07createdR02id013initiatorUserN06intent6status8subjectsACSS_SayAA0cD19ApprovalRequirementVGSgSayAA0cdeZ6RecordVGSbSgS3SSgS3SSDySSypGAA0cdE6StatusOSayAA0cdE7SubjectVGSgtcfc",
+            "usr": "s:15DynamicSDKSwift23BusinessAccountProposalV10actionType20approvalRequirements9approvals11autoExecute08businessD2Id10completeBy10consumedAt07createdR02id013initiatorUserN06intent6status8subjectsACSS_SayAA0cD19ApprovalRequirementVGSgSayAA0cdeZ6RecordVGSbSgS3SSgS3SSDySSypGSgAA0cdE6StatusOSayAA0cdE7SubjectVGSgtcfc",
+            "mangledName": "$s15DynamicSDKSwift23BusinessAccountProposalV10actionType20approvalRequirements9approvals11autoExecute08businessD2Id10completeBy10consumedAt07createdR02id013initiatorUserN06intent6status8subjectsACSS_SayAA0cD19ApprovalRequirementVGSgSayAA0cdeZ6RecordVGSbSgS3SSgS3SSDySSypGSgAA0cdE6StatusOSayAA0cdE7SubjectVGSgtcfc",
             "moduleName": "DynamicSDKSwift",
             "declAttributes": [
               "AccessControl"
@@ -125197,7 +125222,7 @@
       "kind": "StringLiteral",
       "offset": 272,
       "length": 8,
-      "value": "\"1.13.0\""
+      "value": "\"1.13.1\""
     },
     {
       "filePath": "\/Users\/runner\/actions-runner-1\/_work\/sdk-swift-with-webview\/sdk-swift-with-webview\/sdk-swift-with-webview\/Packages\/DynamicSDKSwift\/Sources\/Constants\/WebViewVersion.swift",
