@@ -230,6 +230,7 @@ public enum DynamicSDKError : Swift.Error, Foundation.LocalizedError, Swift.Cust
   case missingParameter(Swift.String)
   case notInitialized
   case custom(Swift.String)
+  case externalWalletSigningFailed(Swift.String)
   case signingConsentRequired(DynamicSDKSwift.SigningConsentRequiredContext)
   case timeout(Swift.String)
   public var errorDescription: Swift.String? {
@@ -542,9 +543,10 @@ public struct BusinessAccountMember : Swift.Equatable {
   public let businessAccountId: Swift.String
   public let userId: Swift.String
   public let role: DynamicSDKSwift.BusinessAccountMemberRole
+  public let customRole: DynamicSDKSwift.BusinessAccountMemberCustomRole?
   public let addedByUserId: Swift.String?
   public let createdAt: Foundation.Date?
-  public init(id: Swift.String, businessAccountId: Swift.String, userId: Swift.String, role: DynamicSDKSwift.BusinessAccountMemberRole, addedByUserId: Swift.String? = nil, createdAt: Foundation.Date? = nil)
+  public init(id: Swift.String, businessAccountId: Swift.String, userId: Swift.String, role: DynamicSDKSwift.BusinessAccountMemberRole, customRole: DynamicSDKSwift.BusinessAccountMemberCustomRole? = nil, addedByUserId: Swift.String? = nil, createdAt: Foundation.Date? = nil)
   public static func fromDict(_ dict: [Swift.String : Any]) -> DynamicSDKSwift.BusinessAccountMember?
   public func toDict() -> [Swift.String : Any]
   public static func == (a: DynamicSDKSwift.BusinessAccountMember, b: DynamicSDKSwift.BusinessAccountMember) -> Swift.Bool
@@ -553,6 +555,14 @@ public enum BusinessAccountMemberCreationResult : Swift.Equatable {
   case member(DynamicSDKSwift.BusinessAccountMember)
   case invite(DynamicSDKSwift.BusinessAccountMemberInvite)
   public static func == (a: DynamicSDKSwift.BusinessAccountMemberCreationResult, b: DynamicSDKSwift.BusinessAccountMemberCreationResult) -> Swift.Bool
+}
+public struct BusinessAccountMemberCustomRole : Swift.Equatable {
+  public let name: Swift.String
+  public let inherits: Swift.String
+  public init(name: Swift.String, inherits: Swift.String)
+  public static func fromDict(_ dict: [Swift.String : Any]) -> DynamicSDKSwift.BusinessAccountMemberCustomRole?
+  public func toDict() -> [Swift.String : Any]
+  public static func == (a: DynamicSDKSwift.BusinessAccountMemberCustomRole, b: DynamicSDKSwift.BusinessAccountMemberCustomRole) -> Swift.Bool
 }
 public struct BusinessAccountMemberInvite : Swift.Equatable {
   public let id: Swift.String
@@ -572,20 +582,49 @@ public struct BusinessAccountMemberInvite : Swift.Equatable {
   public func toDict() -> [Swift.String : Any]
   public static func == (a: DynamicSDKSwift.BusinessAccountMemberInvite, b: DynamicSDKSwift.BusinessAccountMemberInvite) -> Swift.Bool
 }
-public enum BusinessAccountMemberRole : Swift.String, Swift.Equatable, Swift.CaseIterable {
-  case owner
-  case admin
-  case viewer
-  public static func fromString(_ value: Swift.String) -> DynamicSDKSwift.BusinessAccountMemberRole?
+public struct BusinessAccountMemberRole : Swift.Equatable, Swift.Hashable, Swift.ExpressibleByStringLiteral {
+  public let rawValue: Swift.String
+  public init(rawValue: Swift.String)
+  public init(stringLiteral value: Swift.String)
+  public static let owner: DynamicSDKSwift.BusinessAccountMemberRole
+  public static let admin: DynamicSDKSwift.BusinessAccountMemberRole
+  public static let viewer: DynamicSDKSwift.BusinessAccountMemberRole
+  public static func custom(_ name: Swift.String) -> DynamicSDKSwift.BusinessAccountMemberRole
+  public static func fromString(_ value: Swift.String) -> DynamicSDKSwift.BusinessAccountMemberRole
+  public static func == (a: DynamicSDKSwift.BusinessAccountMemberRole, b: DynamicSDKSwift.BusinessAccountMemberRole) -> Swift.Bool
+  public typealias ExtendedGraphemeClusterLiteralType = Swift.String
+  public typealias StringLiteralType = Swift.String
+  public typealias UnicodeScalarLiteralType = Swift.String
+  public func hash(into hasher: inout Swift.Hasher)
+  public var hashValue: Swift.Int {
+    get
+  }
+}
+public enum BusinessAccountOwnershipRepairProposalStatus : Swift.String, Swift.Equatable, Swift.CaseIterable {
+  case conflicted
+  case executed
+  case expired
+  case pending
+  case vetoed
+  public static func fromString(_ value: Swift.String) -> DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus?
   public init?(rawValue: Swift.String)
-  public typealias AllCases = [DynamicSDKSwift.BusinessAccountMemberRole]
+  public typealias AllCases = [DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus]
   public typealias RawValue = Swift.String
-  nonisolated public static var allCases: [DynamicSDKSwift.BusinessAccountMemberRole] {
+  nonisolated public static var allCases: [DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus] {
     get
   }
   public var rawValue: Swift.String {
     get
   }
+}
+public struct BusinessAccountOwnershipRepairProposal : Swift.Equatable {
+  public let completeBy: Swift.String
+  public let id: Swift.String
+  public let status: DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus
+  public init(completeBy: Swift.String, id: Swift.String, status: DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus)
+  public static func fromDict(_ dict: [Swift.String : Any]) -> DynamicSDKSwift.BusinessAccountOwnershipRepairProposal?
+  public func toDict() -> [Swift.String : Any]
+  public static func == (a: DynamicSDKSwift.BusinessAccountOwnershipRepairProposal, b: DynamicSDKSwift.BusinessAccountOwnershipRepairProposal) -> Swift.Bool
 }
 public struct BusinessAccountProposalSubject : Swift.Equatable {
   public let email: Swift.String?
@@ -2720,6 +2759,7 @@ final public class BusinessAccountsModule {
   final public func removeMember(businessAccountId: Swift.String, userId: Swift.String) async throws -> DynamicSDKSwift.BusinessAccountMember
   final public func updateMemberRole(businessAccountId: Swift.String, userId: Swift.String, role: DynamicSDKSwift.BusinessAccountMemberRole) async throws -> DynamicSDKSwift.BusinessAccountMember
   final public func transferOwnership(businessAccountId: Swift.String, newOwnerUserId: Swift.String) async throws -> DynamicSDKSwift.BusinessAccountDetail
+  final public func requestOwnershipRepair(businessAccountId: Swift.String, newOwnerUserId: Swift.String) async throws -> DynamicSDKSwift.BusinessAccountOwnershipRepairProposal
   final public func removeWallet(businessAccountId: Swift.String, walletId: Swift.String) async throws -> DynamicSDKSwift.BusinessAccountDetail
   final public func update(businessAccountId: Swift.String, name: Swift.String) async throws -> DynamicSDKSwift.BusinessAccount
   final public func listProposals(businessAccountId: Swift.String) async throws -> [DynamicSDKSwift.BusinessAccountProposal]
@@ -3003,8 +3043,11 @@ final public class PasskeyModule {
 }
 final public class PoliciesModule {
   public init(_ transport: DynamicSDKSwift.MessageTransport)
+  @available(*, deprecated, message: "Use upsertWalletRule, upsertSignerRule, or upsertAccountRule instead")
   final public func create(chain: DynamicSDKSwift.WaasChain, chainIds: [Swift.Int]? = nil, rules: DynamicSDKSwift.PolicyRules, scope: DynamicSDKSwift.PolicyScope) async throws -> DynamicSDKSwift.PolicyLayerResponse
+  @available(*, deprecated, message: "Use getWalletLayer, getSignerLayer, or getAccountLayer instead")
   final public func get(chain: DynamicSDKSwift.WaasChain, chainIds: [Swift.Int]? = nil, scope: DynamicSDKSwift.PolicyScope) async throws -> DynamicSDKSwift.PolicyGetResponse
+  @available(*, deprecated, message: "Use removeWalletRule, removeSignerRule, or removeAccountRule instead")
   final public func removeRules(chain: DynamicSDKSwift.WaasChain, chainIds: [Swift.Int]? = nil, rules: [DynamicSDKSwift.PolicyRuleKind], scope: DynamicSDKSwift.PolicyScope) async throws -> DynamicSDKSwift.PolicyLayerResponse
   final public func getWalletLayer(walletId: Swift.String) async throws -> DynamicSDKSwift.PolicyLayerResponse
   final public func getSignerLayer(walletId: Swift.String, shareSetId: Swift.String? = nil) async throws -> DynamicSDKSwift.PolicyLayerResponse
@@ -3017,9 +3060,12 @@ final public class PoliciesModule {
   final public func removeAccountRule(businessAccountId: Swift.String, ruleId: Swift.String) async throws -> DynamicSDKSwift.PolicyLayerResponse
   final public func updateAccountLayer(businessAccountId: Swift.String, request: [Swift.String : Any], layer: DynamicSDKSwift.PolicyLayerResponse? = nil, proposalId: Swift.String? = nil, autoExecute: Swift.Bool? = nil, signedIntent: DynamicSDKSwift.SignedSigningQuorumIntent? = nil) async throws -> DynamicSDKSwift.PolicyLayerUpdateResult
   final public func buildAllowRule(input: DynamicSDKSwift.PolicyRuleInput) async throws -> DynamicSDKSwift.PolicyRule
+  @available(*, deprecated, message: "Use declarative policy rules instead")
   final public func buildApprovalRequirementsRule(approvalRequirements: [DynamicSDKSwift.PolicyApprovalRequirement], chain: DynamicSDKSwift.WaasChain, chainIds: [Swift.Int]? = nil, name: Swift.String? = nil) async throws -> DynamicSDKSwift.PolicyRule?
   final public func buildDenyRule(input: DynamicSDKSwift.PolicyRuleInput) async throws -> DynamicSDKSwift.PolicyRule
+  @available(*, deprecated, message: "Use declarative policy rules instead")
   final public func expandRules(chain: DynamicSDKSwift.WaasChain, chainIds: [Swift.Int]? = nil, rules: DynamicSDKSwift.PolicyRules) async throws -> [DynamicSDKSwift.PolicyRule]
+  @available(*, deprecated, message: "Use getWalletLayer, getSignerLayer, or getAccountLayer instead")
   final public func desugarRules(entries: [DynamicSDKSwift.PolicyDesugarEntry]) async throws -> DynamicSDKSwift.PolicyDesugarResult
   @objc deinit
 }
@@ -3270,7 +3316,9 @@ final public class WebviewLoadController {
   public static let maxMaxAttempts: Swift.Int
   public static let minSdkReadyTimeoutMs: Swift.Int
   public static let sdkLoadedChangedMessageType: Swift.String
-  public init(messageTransport: DynamicSDKSwift.MessageTransport, onLoadUrl: @escaping (Foundation.URL) -> Swift.Void, baseUrl: Foundation.URL, options: DynamicSDKSwift.WebviewLoadOptions? = nil, scheduler: any DynamicSDKSwift.WebviewLoadScheduler = DispatchQueueWebviewLoadScheduler())
+  public static let webviewStartTimeParam: Swift.String
+  public static let environmentIdParam: Swift.String
+  public init(messageTransport: DynamicSDKSwift.MessageTransport, onLoadUrl: @escaping (Foundation.URL) -> Swift.Void, baseUrl: Foundation.URL, environmentId: Swift.String, options: DynamicSDKSwift.WebviewLoadOptions? = nil, scheduler: any DynamicSDKSwift.WebviewLoadScheduler = DispatchQueueWebviewLoadScheduler(), nowMs: @escaping () -> Swift.Int = { Int(Date().timeIntervalSince1970 * 1_000) })
   @objc deinit
   final public var loadState: DynamicSDKSwift.DynamicWebviewLoadState {
     get
@@ -3291,8 +3339,8 @@ extension DynamicSDKSwift.SolanaSponsorshipMode : Swift.RawRepresentable {}
 extension DynamicSDKSwift.LoggerLevel : Swift.Equatable {}
 extension DynamicSDKSwift.LoggerLevel : Swift.Hashable {}
 extension DynamicSDKSwift.LoggerLevel : Swift.RawRepresentable {}
-extension DynamicSDKSwift.BusinessAccountMemberRole : Swift.Hashable {}
-extension DynamicSDKSwift.BusinessAccountMemberRole : Swift.RawRepresentable {}
+extension DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus : Swift.Hashable {}
+extension DynamicSDKSwift.BusinessAccountOwnershipRepairProposalStatus : Swift.RawRepresentable {}
 extension DynamicSDKSwift.BusinessAccountProposalStatus : Swift.Hashable {}
 extension DynamicSDKSwift.BusinessAccountProposalStatus : Swift.RawRepresentable {}
 extension DynamicSDKSwift.BusinessAccountSignerIdentifierType : Swift.Hashable {}

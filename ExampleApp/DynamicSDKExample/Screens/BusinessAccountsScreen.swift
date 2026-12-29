@@ -27,6 +27,7 @@ struct BusinessAccountsScreen: View {
   @State private var memberIdentifier: String = ""
   @State private var memberIdentifierType: BusinessAccountSignerIdentifierType?
   @State private var memberRole: BusinessAccountMemberRole = .viewer
+  @State private var memberCustomRole: String = ""
   // Add signer form
   @State private var signerWalletId: String = ""
   @State private var signerAccountAddress: String = ""
@@ -427,6 +428,7 @@ struct BusinessAccountsScreen: View {
         TextFieldWithLabel(label: "Identifier", placeholder: "email, phone, etc.", text: $memberIdentifier)
         identifierTypePicker(selection: $memberIdentifierType, label: "Identifier type")
         rolePicker(selection: $memberRole)
+        TextFieldWithLabel(label: "Custom role", placeholder: "optional, overrides the picker", text: $memberCustomRole)
 
         PrimaryButton(
           title: "Add member",
@@ -435,7 +437,7 @@ struct BusinessAccountsScreen: View {
               userId: memberUserId.nilIfEmpty,
               identifier: memberIdentifier.nilIfEmpty,
               identifierType: effectiveIdentifierType(for: memberIdentifier, selected: memberIdentifierType),
-              role: memberRole
+              role: memberCustomRole.nilIfEmpty.map(BusinessAccountMemberRole.custom) ?? memberRole
             ) }
           },
           isLoading: vm.isLoading,
@@ -726,7 +728,7 @@ struct BusinessAccountsScreen: View {
         .fontWeight(.medium)
 
       Picker("Role", selection: selection) {
-        ForEach(BusinessAccountMemberRole.allCases, id: \.rawValue) { role in
+        ForEach([BusinessAccountMemberRole.owner, .admin, .viewer], id: \.rawValue) { role in
           Text(role.rawValue).tag(role)
         }
       }

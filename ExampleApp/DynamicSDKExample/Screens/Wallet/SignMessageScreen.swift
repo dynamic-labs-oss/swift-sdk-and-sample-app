@@ -8,6 +8,7 @@ struct SignMessageScreen: View {
   @State private var signedMessage: String?
   @State private var errorMessage: String?
   @State private var isLoading: Bool = false
+  @State private var showWalletSigningError = false
 
   // Signing-quorum demo state
   @State private var chainName: String = "EVM"
@@ -57,6 +58,11 @@ struct SignMessageScreen: View {
       .padding()
     }
     .navigationTitle("Sign Message")
+    .alert("Phantom could not sign", isPresented: $showWalletSigningError) {
+      Button("OK", role: .cancel) {}
+    } message: {
+      Text(errorMessage ?? "")
+    }
     .navigationBarTitleDisplayMode(.inline)
   }
 
@@ -185,6 +191,12 @@ struct SignMessageScreen: View {
 
         await MainActor.run {
           signedMessage = signed
+          isLoading = false
+        }
+      } catch DynamicSDKError.externalWalletSigningFailed(let recovery) {
+        await MainActor.run {
+          errorMessage = recovery
+          showWalletSigningError = true
           isLoading = false
         }
       } catch DynamicSDKError.signingConsentRequired(let context) {

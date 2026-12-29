@@ -3,6 +3,19 @@
 All notable changes to the `DynamicSDKSwift` package are documented here.
 This project adheres to [Semantic Versioning](https://semver.org/).
 
+## [1.16.0]
+
+### Added
+- `TokenScope.businessAccountProposalApprove` and `.businessAccountProposalVeto`, so approve and veto step-up can be requested with `promptStepUpAuth` / `verifyTotpMfa`.
+- Custom business account member roles: `addMember` and `updateMemberRole` accept any role the account has defined, via `BusinessAccountMemberRole.custom(_)` or a string literal. `BusinessAccountMember` gains `customRole` (the role's name and the built-in it inherits), and `BusinessAccountMemberRole` is now an open struct rather than an enum — members holding custom roles parse instead of failing decoding.
+
+### Changed
+- WebView load URLs now carry `webviewStartTime` (reset when `retry()` starts a new cycle) and `environmentId` query parameters, so the webview bundle can report native load timing and recovery telemetry. Mirrors the Flutter SDK behavior.
+- WebView bundle 5.23.2 -> 5.24.0: `resumeSigningProposal` accepts `signTransaction` proposals.
+- WebView bundle 5.24.0 -> 5.25.0: `approveProposal` no longer throws `TypeError: undefined is not an object (evaluating 't.intent')` before any network call, and `resumeSigningProposal` finds the wallet provider of every waas chain instead of failing with `NoWalletProviderFoundError`.
+- WebView bundle 5.26.0 -> 5.27.0: adds the webview bridge for business-account ownership repair requests.
+- WebView bundle 5.27.0 -> 5.28.1: `addMember` and `updateMemberRole` accept custom business account roles end to end, embedded wallets unlock on first launch after a fresh login, and legacy secure storage recovery is serialized.
+
 ## [1.13.1]
 
 ### Added

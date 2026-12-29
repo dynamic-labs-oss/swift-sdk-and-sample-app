@@ -207,6 +207,11 @@ struct LoginScreenView: View {
       }
     }
     .navigationTitle("Login")
+    .alert("Phantom could not sign", isPresented: $vm.showWalletSigningError) {
+      Button("OK", role: .cancel) {}
+    } message: {
+      Text(vm.errorMessage ?? "")
+    }
     .onAppear {
       vm.startListening(onNavigateToHome: onNavigateToHome)
     }

@@ -34,6 +34,7 @@ final class LoginScreenViewModel: ObservableObject {
   @Published var isSmsOtpSheetPresented: Bool = false
 
   @Published var errorMessage: String?
+  @Published var showWalletSigningError = false
 
   private let sdk = DynamicSDK.instance()
   private var cancellables = Set<AnyCancellable>()
@@ -186,6 +187,11 @@ final class LoginScreenViewModel: ObservableObject {
           connectorKey: option.connectorKey,
           chain: option.chain
         )
+      } catch let error as DynamicSDKError {
+        errorMessage = error.localizedDescription
+        if case .externalWalletSigningFailed = error {
+          showWalletSigningError = true
+        }
       } catch {
         errorMessage = "\(option.title) connection failed: \(error)"
       }
